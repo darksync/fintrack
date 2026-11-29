@@ -1,8 +1,10 @@
 import { useState } from 'react'
+import DonutChart from '../components/DonutChart'
 import InsightPhrase from '../components/InsightPhrase'
 import Layout from '../components/Layout'
 import MonthNav from '../components/MonthNav'
 import SummaryCards from '../components/SummaryCards'
+import { useCategories } from '../hooks/useCategories'
 import { useTransactions } from '../hooks/useTransactions'
 import { calcSummary } from '../utils/summary'
 
@@ -14,6 +16,7 @@ export default function Dashboard() {
   })
 
   const { transactions } = useTransactions(current.year, current.month)
+  const { categories } = useCategories()
   const { income, expenses, balance } = calcSummary(transactions)
 
   return (
@@ -27,6 +30,7 @@ export default function Dashboard() {
         <SummaryCards income={income} expenses={expenses} balance={balance} />
         <InsightPhrase income={income} expenses={expenses} />
       </div>
+      <DonutChart transactions={transactions} categories={categories} />
     </Layout>
   )
 }
