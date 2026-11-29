@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import AIInsights from '../components/AIInsights'
 import CategoryManager from '../components/CategoryManager'
+import DealsPanel from '../components/DealsPanel'
 import DonutChart from '../components/DonutChart'
 import GoalManager from '../components/GoalManager'
 import GoalsProgress from '../components/GoalsProgress'
@@ -26,6 +27,7 @@ export default function Dashboard() {
   const [editingTx, setEditingTx] = useState(null)
   const [catOpen, setCatOpen] = useState(false)
   const [goalOpen, setGoalOpen] = useState(false)
+  const [dealsOpen, setDealsOpen] = useState(false)
   const { currency, setCurrency } = useCurrency()
 
   const { transactions, addTransaction, deleteTransaction, updateTransaction } = useTransactions(current.year, current.month)
@@ -63,6 +65,17 @@ export default function Dashboard() {
 
       <div style={{ position: 'fixed', bottom: 24, right: 24, display: 'flex', flexDirection: 'column', gap: 12, alignItems: 'center', zIndex: 40 }}>
         <button
+          onClick={() => setDealsOpen(true)}
+          title="Promoções"
+          style={{
+            width: 40, height: 40, background: 'rgba(124,95,230,0.2)', color: '#a78bfa',
+            border: '1px solid rgba(124,95,230,0.4)', borderRadius: '50%',
+            fontSize: 16, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center',
+          }}
+        >
+          🏷️
+        </button>
+        <button
           onClick={() => setCatOpen(true)}
           title="Gerenciar categorias"
           style={{
@@ -85,6 +98,8 @@ export default function Dashboard() {
           +
         </button>
       </div>
+
+      <DealsPanel open={dealsOpen} onClose={() => setDealsOpen(false)} />
 
       <CategoryManager
         open={catOpen}
