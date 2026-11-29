@@ -1,5 +1,6 @@
 import { useAuth } from './hooks/useAuth'
 import Login from './components/Login'
+import Dashboard from './pages/Dashboard'
 
 function FullScreenSpinner() {
   return (
@@ -14,10 +15,5 @@ export default function App() {
 
   if (loading) return <FullScreenSpinner />
   if (!user) return <Login />
-
-  return (
-    <div className="p-4">
-      <p className="text-sm text-gray-500">Autenticado como {user.email}</p>
-    </div>
-  )
+  return <Dashboard />
 }
