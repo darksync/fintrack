@@ -3,7 +3,16 @@ import { buildInsight } from '../utils/insight'
 export default function InsightPhrase({ income, expenses }) {
   const phrase = buildInsight(income, expenses)
   return (
-    <div className="mt-3 rounded-lg px-3 py-2.5 text-xs text-white/75" style={{ background: 'rgba(255,255,255,0.06)' }}>
+    <div style={{
+      background: '#1e1b4b',
+      border: '1px solid rgba(124,58,237,0.4)',
+      borderRadius: '999px',
+      padding: '0.4rem 1rem',
+      fontSize: '0.75rem',
+      color: 'rgba(255,255,255,0.85)',
+      boxShadow: '0 2px 8px rgba(0,0,0,0.3)',
+      whiteSpace: 'nowrap',
+    }}>
       {phrase}
     </div>
   )

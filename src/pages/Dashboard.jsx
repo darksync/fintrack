@@ -22,22 +22,26 @@ export default function Dashboard() {
   const { categories, addCategory } = useCategories()
   const { income, expenses, balance } = calcSummary(transactions)
 
+  const darkSection = (
+    <>
+      <MonthNav
+        year={current.year}
+        month={current.month}
+        onChange={(y, m) => setCurrent({ year: y, month: m })}
+      />
+      <SummaryCards income={income} expenses={expenses} balance={balance} />
+    </>
+  )
+
   return (
-    <Layout>
-      <div className="bg-[#1a1a2e] -mx-4 px-4 pb-6">
-        <MonthNav
-          year={current.year}
-          month={current.month}
-          onChange={(y, m) => setCurrent({ year: y, month: m })}
-        />
-        <SummaryCards income={income} expenses={expenses} balance={balance} />
+    <Layout darkSection={darkSection}>
+      <div style={{ display: 'flex', justifyContent: 'center', marginTop: '-1rem', marginBottom: '1rem' }}>
         <InsightPhrase income={income} expenses={expenses} />
       </div>
 
       <DonutChart transactions={transactions} categories={categories} />
       <TransactionList transactions={transactions} categories={categories} />
 
-      {/* FAB */}
       <button
         onClick={() => setFormOpen(true)}
         className="fixed bottom-6 right-6 w-14 h-14 bg-purple-600 text-white rounded-full text-2xl shadow-lg hover:bg-purple-700 transition-colors flex items-center justify-center z-40"
