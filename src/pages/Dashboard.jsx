@@ -1,6 +1,10 @@
 import { useState } from 'react'
+import InsightPhrase from '../components/InsightPhrase'
 import Layout from '../components/Layout'
 import MonthNav from '../components/MonthNav'
+import SummaryCards from '../components/SummaryCards'
+import { useTransactions } from '../hooks/useTransactions'
+import { calcSummary } from '../utils/summary'
 
 export default function Dashboard() {
   const today = new Date()
@@ -8,6 +12,9 @@ export default function Dashboard() {
     year: today.getFullYear(),
     month: today.getMonth(),
   })
+
+  const { transactions } = useTransactions(current.year, current.month)
+  const { income, expenses, balance } = calcSummary(transactions)
 
   return (
     <Layout>
@@ -17,6 +24,8 @@ export default function Dashboard() {
           month={current.month}
           onChange={(y, m) => setCurrent({ year: y, month: m })}
         />
+        <SummaryCards income={income} expenses={expenses} balance={balance} />
+        <InsightPhrase income={income} expenses={expenses} />
       </div>
     </Layout>
   )
