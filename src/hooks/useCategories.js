@@ -1,6 +1,8 @@
 import {
   addDoc,
   collection,
+  deleteDoc,
+  doc,
   getDocs,
   onSnapshot,
   query,
@@ -55,7 +57,6 @@ export function useCategories() {
     const txCol = collection(db, 'users', user.uid, 'transactions')
     const snap = await getDocs(query(txCol, where('categoryId', '==', id)))
     if (!snap.empty) throw new Error('Categoria possui transações vinculadas')
-    const { deleteDoc, doc } = await import('firebase/firestore')
     return deleteDoc(doc(db, 'users', user.uid, 'categories', id))
   }
 
