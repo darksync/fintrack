@@ -1,8 +1,25 @@
 import { Cell, Pie, PieChart, Tooltip } from 'recharts'
-import { formatBRL } from '../utils/currency'
+import { formatAmount } from '../utils/currency'
 import EmptyState from './EmptyState'
 
-export default function DonutChart({ transactions, categories }) {
+const section = {
+  background: 'rgba(255,255,255,0.05)',
+  borderRadius: 14,
+  padding: '16px',
+  marginTop: 12,
+  border: '1px solid rgba(255,255,255,0.08)',
+}
+
+const title = {
+  fontSize: 11,
+  fontWeight: 600,
+  color: 'rgba(255,255,255,0.35)',
+  letterSpacing: '0.5px',
+  textTransform: 'uppercase',
+  marginBottom: 12,
+}
+
+export default function DonutChart({ transactions, categories, currency = 'BRL' }) {
   const catMap = Object.fromEntries(categories.map(c => [c.id, c]))
 
   const grouped = transactions
@@ -20,41 +37,31 @@ export default function DonutChart({ transactions, categories }) {
 
   if (data.length === 0) {
     return (
-      <div className="bg-white rounded-2xl p-5 mt-4 shadow-sm">
-        <h2 className="text-sm font-semibold text-gray-700 mb-2">Gastos por categoria</h2>
+      <div style={section}>
+        <p style={title}>Gastos por categoria</p>
         <EmptyState message="Nenhum gasto registrado" />
       </div>
     )
   }
 
   return (
-    <div className="bg-white rounded-2xl p-5 mt-4 shadow-sm">
-      <h2 className="text-sm font-semibold text-gray-700 mb-4">Gastos por categoria</h2>
-      <div className="flex items-center gap-6">
+    <div style={section}>
+      <p style={title}>Gastos por categoria</p>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 24 }}>
         <PieChart width={120} height={120}>
-          <Pie
-            data={data}
-            cx={55}
-            cy={55}
-            innerRadius={36}
-            outerRadius={56}
-            dataKey="value"
-            strokeWidth={0}
-          >
-            {data.map((entry, i) => (
-              <Cell key={i} fill={entry.color} />
-            ))}
+          <Pie data={data} cx={55} cy={55} innerRadius={36} outerRadius={56} dataKey="value" strokeWidth={0}>
+            {data.map((entry, i) => <Cell key={i} fill={entry.color} />)}
           </Pie>
-          <Tooltip formatter={(v) => formatBRL(v)} />
+          <Tooltip formatter={(v) => formatAmount(v, currency)} />
         </PieChart>
-        <div className="flex flex-col gap-2 flex-1">
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 8, flex: 1 }}>
           {data.map((entry, i) => (
-            <div key={i} className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full flex-shrink-0" style={{ background: entry.color }} />
-                <span className="text-xs text-gray-600">{entry.name}</span>
+            <div key={i} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                <span style={{ width: 10, height: 10, borderRadius: '50%', background: entry.color, flexShrink: 0 }} />
+                <span style={{ fontSize: 13, color: 'rgba(255,255,255,0.7)' }}>{entry.name}</span>
               </div>
-              <span className="text-xs font-medium text-gray-800">{formatBRL(entry.value)}</span>
+              <span style={{ fontSize: 13, fontWeight: 500, color: 'rgba(255,255,255,0.9)' }}>{formatAmount(entry.value, currency)}</span>
             </div>
           ))}
         </div>

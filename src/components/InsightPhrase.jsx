@@ -1,7 +1,7 @@
 import { buildInsight } from '../utils/insight'
 
-export default function InsightPhrase({ income, expenses }) {
-  const phrase = buildInsight(income, expenses)
+export default function InsightPhrase({ income, expenses, currency = 'BRL' }) {
+  const phrase = buildInsight(income, expenses, currency)
   return (
     <div style={{
       background: '#1e1b4b',

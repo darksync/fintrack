@@ -1,5 +1,22 @@
-import { formatBRL } from '../utils/currency'
+import { formatAmount } from '../utils/currency'
 import EmptyState from './EmptyState'
+
+const section = {
+  background: 'rgba(255,255,255,0.05)',
+  borderRadius: 14,
+  padding: '16px',
+  marginTop: 12,
+  border: '1px solid rgba(255,255,255,0.08)',
+}
+
+const title = {
+  fontSize: 11,
+  fontWeight: 600,
+  color: 'rgba(255,255,255,0.35)',
+  letterSpacing: '0.5px',
+  textTransform: 'uppercase',
+  marginBottom: 12,
+}
 
 function formatDate(iso) {
   if (!iso) return ''
@@ -7,49 +24,67 @@ function formatDate(iso) {
   return `${d}/${m}/${y}`
 }
 
-export default function TransactionList({ transactions, categories }) {
+export default function TransactionList({ transactions, categories, currency = 'BRL', onDelete, onEdit }) {
   const catMap = Object.fromEntries(categories.map(c => [c.id, c]))
 
   if (transactions.length === 0) {
     return (
-      <div className="bg-white rounded-2xl p-5 mt-4 shadow-sm">
-        <h2 className="text-sm font-semibold text-gray-700 mb-2">Transações</h2>
+      <div style={section}>
+        <p style={title}>Transações</p>
         <EmptyState message="Nenhuma transação neste mês" />
       </div>
     )
   }
 
   return (
-    <div className="bg-white rounded-2xl p-5 mt-4 shadow-sm">
-      <h2 className="text-sm font-semibold text-gray-700 mb-3">Transações</h2>
-      <div className="flex flex-col gap-2">
+    <div style={section}>
+      <p style={title}>Transações</p>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
         {transactions.map(tx => {
           const cat = catMap[tx.categoryId]
           const isIncome = tx.type === 'income'
           return (
-            <div key={tx.id} className="flex items-center justify-between py-2 border-b border-gray-50 last:border-0">
-              <div className="flex items-center gap-3">
-                <div
-                  className="w-9 h-9 rounded-full flex items-center justify-center text-sm flex-shrink-0"
-                  style={{ background: cat ? `${cat.color}22` : '#f3f4f6' }}
-                >
-                  <span
-                    className="w-2.5 h-2.5 rounded-full"
-                    style={{ background: cat?.color ?? (isIncome ? '#4ade80' : '#94a3b8') }}
-                  />
+            <div key={tx.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '10px 0', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                <div style={{ width: 36, height: 36, borderRadius: '50%', background: cat ? `${cat.color}22` : 'rgba(255,255,255,0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                  <span style={{ width: 10, height: 10, borderRadius: '50%', background: cat?.color ?? (isIncome ? '#34d399' : '#94a3b8') }} />
                 </div>
                 <div>
-                  <p className="text-sm font-medium text-gray-800 leading-tight">
+                  <p style={{ fontSize: 14, fontWeight: 500, color: 'rgba(255,255,255,0.9)', lineHeight: 1.3 }}>
                     {tx.description || cat?.name || (isIncome ? 'Receita' : 'Gasto')}
                   </p>
-                  <p className="text-xs text-gray-400">
+                  <p style={{ fontSize: 12, color: 'rgba(255,255,255,0.35)', marginTop: 2 }}>
                     {cat?.name ?? '—'} · {formatDate(tx.date)}
                   </p>
                 </div>
               </div>
-              <span className={`text-sm font-semibold ${isIncome ? 'text-green-500' : 'text-red-400'}`}>
-                {isIncome ? '+' : '−'}{formatBRL(tx.amount)}
-              </span>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                <span style={{ fontSize: 14, fontWeight: 600, color: isIncome ? '#34d399' : '#f87171' }}>
+                  {isIncome ? '+' : '−'}{formatAmount(tx.amount, tx.currency || currency)}
+                </span>
+                {onEdit && (
+                  <button
+                    onClick={() => onEdit(tx)}
+                    title="Editar"
+                    style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'rgba(255,255,255,0.2)', fontSize: 13, lineHeight: 1, padding: '2px 4px', borderRadius: 4, transition: 'color 0.15s' }}
+                    onMouseEnter={e => e.currentTarget.style.color = '#a78bfa'}
+                    onMouseLeave={e => e.currentTarget.style.color = 'rgba(255,255,255,0.2)'}
+                  >
+                    ✎
+                  </button>
+                )}
+                {onDelete && (
+                  <button
+                    onClick={() => onDelete(tx.id)}
+                    title="Remover"
+                    style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'rgba(255,255,255,0.2)', fontSize: 16, lineHeight: 1, padding: '2px 4px', borderRadius: 4, transition: 'color 0.15s' }}
+                    onMouseEnter={e => e.currentTarget.style.color = '#f87171'}
+                    onMouseLeave={e => e.currentTarget.style.color = 'rgba(255,255,255,0.2)'}
+                  >
+                    ×
+                  </button>
+                )}
+              </div>
             </div>
           )
         })}

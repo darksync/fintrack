@@ -6,6 +6,7 @@ import {
   getDocs,
   onSnapshot,
   query,
+  updateDoc,
   where,
 } from 'firebase/firestore'
 import { useEffect, useState } from 'react'
@@ -60,5 +61,9 @@ export function useCategories() {
     return deleteDoc(doc(db, 'users', user.uid, 'categories', id))
   }
 
-  return { categories, addCategory, deleteCategory, loading }
+  const updateCategory = (id, data) => {
+    return updateDoc(doc(db, 'users', user.uid, 'categories', id), data)
+  }
+
+  return { categories, addCategory, deleteCategory, updateCategory, loading }
 }
