@@ -133,6 +133,8 @@ export default function Dashboard() {
         onAddCategory={addCategory}
         currency={currency}
         editingTx={editingTx}
+        defaultYear={current.year}
+        defaultMonth={current.month}
       />
     </Layout>
   )

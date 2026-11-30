@@ -21,14 +21,22 @@ const lbl = {
   textTransform: 'uppercase',
 }
 
-export default function TransactionForm({ open, onClose, categories, onAddTransaction, onUpdateTransaction, onAddCategory, currency = 'BRL', editingTx = null }) {
-  const today = new Date().toISOString().slice(0, 10)
+export default function TransactionForm({ open, onClose, categories, onAddTransaction, onUpdateTransaction, onAddCategory, currency = 'BRL', editingTx = null, defaultYear, defaultMonth }) {
+  const getDefaultDate = () => {
+    const now = new Date()
+    const yr = defaultYear ?? now.getFullYear()
+    const mo = defaultMonth ?? now.getMonth()
+    if (yr === now.getFullYear() && mo === now.getMonth()) {
+      return `${yr}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
+    }
+    return `${yr}-${String(mo + 1).padStart(2, '0')}-01`
+  }
   const [type, setType] = useState('expense')
   const [amount, setAmount] = useState('')
   const [txCurrency, setTxCurrency] = useState(currency)
   const [categoryId, setCategoryId] = useState('')
   const [description, setDescription] = useState('')
-  const [date, setDate] = useState(today)
+  const [date, setDate] = useState(getDefaultDate)
   const [newCatName, setNewCatName] = useState('')
   const [showNewCat, setShowNewCat] = useState(false)
   const [errors, setErrors] = useState({})
@@ -43,7 +51,7 @@ export default function TransactionForm({ open, onClose, categories, onAddTransa
       setTxCurrency(editingTx.currency || currency)
       setCategoryId(editingTx.categoryId || '')
       setDescription(editingTx.description || '')
-      setDate(editingTx.date || today)
+      setDate(editingTx.date || getDefaultDate())
       setShowNewCat(false)
       setErrors({})
     } else if (open && !editingTx) {
@@ -87,7 +95,7 @@ export default function TransactionForm({ open, onClose, categories, onAddTransa
 
   const resetForm = () => {
     setType('expense'); setAmount(''); setTxCurrency(currency); setCategoryId(''); setDescription('')
-    setDate(today); setNewCatName(''); setShowNewCat(false); setErrors({})
+    setDate(getDefaultDate()); setNewCatName(''); setShowNewCat(false); setErrors({})
   }
 
   return (
