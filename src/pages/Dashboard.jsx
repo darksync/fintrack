@@ -35,6 +35,12 @@ export default function Dashboard() {
   const { goals, saveGoal, removeGoal } = useGoals()
   const { income, expenses, balance } = calcSummary(transactions)
 
+  const prevMonth = current.month === 0
+    ? { year: current.year - 1, month: 11 }
+    : { year: current.year, month: current.month - 1 }
+  const { transactions: prevTransactions } = useTransactions(prevMonth.year, prevMonth.month)
+  const { expenses: prevExpenses } = calcSummary(prevTransactions)
+
   const darkSection = (
     <>
       <MonthNav
@@ -52,7 +58,7 @@ export default function Dashboard() {
         <InsightPhrase income={income} expenses={expenses} currency={currency} />
       </div>
 
-      <AIInsights income={income} expenses={expenses} transactions={transactions} categories={categories} currency={currency} />
+      <AIInsights income={income} expenses={expenses} transactions={transactions} categories={categories} currency={currency} prevExpenses={prevExpenses} />
       <GoalsProgress transactions={transactions} categories={categories} goals={goals} currency={currency} onOpenManager={() => setGoalOpen(true)} />
       <DonutChart transactions={transactions} categories={categories} currency={currency} />
       <TransactionList

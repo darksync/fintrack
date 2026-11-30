@@ -9,10 +9,10 @@ const COLORS = {
   neutral: { bg: 'rgba(255,255,255,0.04)', border: 'rgba(255,255,255,0.08)', title: 'rgba(255,255,255,0.6)' },
 }
 
-export default function AIInsights({ income, expenses, transactions, categories, currency }) {
+export default function AIInsights({ income, expenses, transactions, categories, currency, prevExpenses }) {
   const [open, setOpen] = useState(false)
 
-  const insights = generateInsights({ income, expenses, transactions, categories, currency })
+  const insights = generateInsights({ income, expenses, transactions, categories, currency, prevExpenses })
 
   return (
     <div style={{ marginTop: 12 }}>

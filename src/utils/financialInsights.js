@@ -1,6 +1,6 @@
 import { formatAmount } from './currency'
 
-export function generateInsights({ income, expenses, transactions, categories, currency = 'BRL' }) {
+export function generateInsights({ income, expenses, transactions, categories, currency = 'BRL', prevExpenses = null }) {
   const insights = []
   const fmt = (v) => formatAmount(v, currency)
   const balance = income - expenses
@@ -14,6 +14,40 @@ export function generateInsights({ income, expenses, transactions, categories, c
       message: 'Registre suas receitas e gastos para ver uma análise personalizada do seu mês.',
     })
     return insights
+  }
+
+  // Comparativo com mês anterior
+  if (prevExpenses !== null && prevExpenses > 0 && expenses > 0) {
+    const diff = ((expenses - prevExpenses) / prevExpenses) * 100
+    if (diff <= -10) {
+      insights.push({
+        type: 'success',
+        icon: '🎉',
+        title: 'Menos que o mês passado!',
+        message: `Parabéns! Você gastou ${Math.abs(diff).toFixed(0)}% menos que no mês passado (${fmt(prevExpenses - expenses)} a menos). Continue assim!`,
+      })
+    } else if (diff >= 20) {
+      insights.push({
+        type: 'warning',
+        icon: '📈',
+        title: 'Gastos aumentaram',
+        message: `Seus gastos subiram ${diff.toFixed(0)}% em relação ao mês passado (${fmt(expenses - prevExpenses)} a mais). Vale verificar o que mudou.`,
+      })
+    } else if (diff > 0) {
+      insights.push({
+        type: 'neutral',
+        icon: '📊',
+        title: 'Gastos estáveis',
+        message: `Seus gastos ficaram ${diff.toFixed(0)}% acima do mês passado — dentro de uma variação normal.`,
+      })
+    } else {
+      insights.push({
+        type: 'success',
+        icon: '👍',
+        title: 'Gastos controlados',
+        message: `Você gastou ${Math.abs(diff).toFixed(0)}% menos que no mês passado. Bom trabalho mantendo o controle!`,
+      })
+    }
   }
 
   // Saldo negativo
