@@ -4,6 +4,8 @@
 
 **Live demo:** https://fintrack-333b8.web.app
 
+![FinTrack Dashboard](docs/screenshot.jpg)
+
 ---
 
 ## Features
