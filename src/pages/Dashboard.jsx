@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import AIInsights from '../components/AIInsights'
+import MonthlyChart from '../components/MonthlyChart'
 import CategoryManager from '../components/CategoryManager'
 import DealsPanel from '../components/DealsPanel'
 import DonutChart from '../components/DonutChart'
@@ -14,6 +15,7 @@ import TransactionList from '../components/TransactionList'
 import { useCategories } from '../hooks/useCategories'
 import { useCurrency } from '../hooks/useCurrency'
 import { useGoals } from '../hooks/useGoals'
+import { useMonthlyHistory } from '../hooks/useMonthlyHistory'
 import { useTransactions } from '../hooks/useTransactions'
 import { calcSummary } from '../utils/summary'
 
@@ -40,6 +42,7 @@ export default function Dashboard() {
     : { year: current.year, month: current.month - 1 }
   const { transactions: prevTransactions } = useTransactions(prevMonth.year, prevMonth.month)
   const { expenses: prevExpenses } = calcSummary(prevTransactions)
+  const monthlyHistory = useMonthlyHistory(current.year, current.month)
 
   const darkSection = (
     <>
@@ -60,6 +63,7 @@ export default function Dashboard() {
 
       <AIInsights income={income} expenses={expenses} transactions={transactions} categories={categories} currency={currency} prevExpenses={prevExpenses} />
       <GoalsProgress transactions={transactions} categories={categories} goals={goals} currency={currency} onOpenManager={() => setGoalOpen(true)} />
+      <MonthlyChart history={monthlyHistory} currency={currency} />
       <DonutChart transactions={transactions} categories={categories} currency={currency} />
       <TransactionList
         transactions={transactions}

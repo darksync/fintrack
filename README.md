@@ -1,84 +1,89 @@
-# FinTrack — Controle Financeiro Pessoal
+# FinTrack 💰
 
-App web de controle financeiro com registro de receitas e gastos, dashboard mensal, gráfico por categoria e resumo inteligente.
+> Personal finance tracker with smart AI analysis — built as a freelance portfolio project.
 
-**Stack:** React 19 + Vite 8 · Firebase Auth + Firestore · Tailwind CSS v4 · Recharts
-
----
-
-## Funcionalidades
-
-- Login com Google (Firebase Auth)
-- Registro de receitas e gastos com categoria, descrição e data
-- Categorias personalizáveis (cria as suas próprias)
-- Dashboard mensal com total de receitas, gastos e saldo
-- Frase de resumo: *"Você ganhou R$X. Sobram R$Y ✓"*
-- Gráfico de rosca por categoria de gasto
-- Navegação entre meses
-- Funciona no celular (responsivo)
+**Live demo:** https://fintrack-333b8.web.app
 
 ---
 
-## Setup local
+## Features
 
-**1. Clone e instale as dependências**
+- **Google Authentication** — secure login with Firebase Auth
+- **Multi-currency support** — BRL, USD, EUR and ARS, each transaction stores its own currency
+- **Monthly dashboard** — income, expenses and balance cards with month navigation
+- **Smart AI analysis** — rule-based insights comparing current vs previous month spending
+- **Custom categories** — create, edit and delete categories with custom colors
+- **Monthly goals** — set spending limits per category with progress bars
+- **Donut chart** — expenses breakdown by category using Recharts
+- **Evolution chart** — 6-month income vs expenses area chart
+- **Edit & delete** transactions
+- **Deals panel** — curated Brazilian store deals
+- **Real-time updates** — Firestore `onSnapshot` listeners
+
+## Tech Stack
+
+| Layer | Technology |
+|-------|-----------|
+| Frontend | React 19 + Vite 8 |
+| Styling | Inline styles (dark theme) |
+| Charts | Recharts |
+| Auth | Firebase Authentication (Google) |
+| Database | Cloud Firestore (real-time) |
+| Hosting | Firebase Hosting |
+| Language | JavaScript (ES2024) |
+
+## Project Structure
+
+```
+src/
+├── components/
+│   ├── AIInsights.jsx       # Collapsible AI analysis panel
+│   ├── CategoryManager.jsx  # Edit/delete categories modal
+│   ├── DealsPanel.jsx       # Brazilian deals drawer
+│   ├── DonutChart.jsx       # Recharts pie chart by category
+│   ├── GoalManager.jsx      # Monthly budget goals modal
+│   ├── GoalsProgress.jsx    # Progress bars per category
+│   ├── InsightPhrase.jsx    # Quick summary phrase
+│   ├── Layout.jsx           # Header with currency pill selector
+│   ├── MonthlyChart.jsx     # 6-month evolution area chart
+│   ├── MonthNav.jsx         # Month navigation arrows
+│   ├── SummaryCards.jsx     # Income / expenses / balance cards
+│   ├── TransactionForm.jsx  # Add / edit transaction modal
+│   └── TransactionList.jsx  # List with edit & delete
+├── hooks/
+│   ├── useAuth.js           # Firebase Auth state
+│   ├── useCategories.js     # Firestore categories CRUD
+│   ├── useGoals.js          # Monthly goals Firestore sync
+│   ├── useMonthlyHistory.js # Last 6 months data
+│   ├── useTransactions.js   # Firestore transactions CRUD
+│   └── useCurrency.js       # Global currency preference
+├── pages/
+│   └── Dashboard.jsx
+└── utils/
+    ├── currency.js          # Intl.NumberFormat formatting
+    ├── dates.js             # Timezone-safe monthKey helper
+    ├── financialInsights.js # Rules-based AI insights engine
+    └── summary.js           # Income/expenses/balance calc
+```
+
+## Running Locally
+
 ```bash
-git clone <repo-url>
+git clone https://github.com/darksync/fintrack.git
 cd fintrack
 npm install
 ```
 
-**2. Configure o Firebase**
+Create a `.env` file based on `.env.example` with your Firebase project credentials, then:
 
-Crie um projeto no [Firebase Console](https://console.firebase.google.com/), ative **Authentication (Google)** e **Firestore Database**.
-
-Copie o arquivo de exemplo e preencha com as credenciais do seu projeto:
-```bash
-cp .env.example .env
-```
-
-```env
-VITE_FIREBASE_API_KEY=sua_api_key
-VITE_FIREBASE_AUTH_DOMAIN=seu_projeto.firebaseapp.com
-VITE_FIREBASE_PROJECT_ID=seu_projeto
-VITE_FIREBASE_STORAGE_BUCKET=seu_projeto.appspot.com
-VITE_FIREBASE_MESSAGING_SENDER_ID=123456789
-VITE_FIREBASE_APP_ID=1:123:web:abc
-```
-
-**3. Rode localmente**
 ```bash
 npm run dev
 ```
 
-Acesse `http://localhost:5173`
+## Security
+
+Firestore rules ensure each authenticated user can only read and write their own data (`users/{uid}/*`). No cross-user data access is possible.
 
 ---
 
-## Deploy (Firebase Hosting)
-
-```bash
-npm run build
-firebase deploy
-```
-
----
-
-## Estrutura do projeto
-
-```
-src/
-  firebase.js          # Configuração do Firebase
-  hooks/
-    useAuth.js         # Autenticação Google
-    useCategories.js   # CRUD de categorias no Firestore
-    useTransactions.js # CRUD de transações no Firestore
-  utils/
-    currency.js        # Formatação BRL
-    dates.js           # Helpers de data/mês
-    summary.js         # Cálculo de receitas/gastos/saldo
-    insight.js         # Frase de resumo mensal
-  components/          # Componentes visuais
-  pages/
-    Dashboard.jsx      # Página principal
-```
+Built with React + Firebase · Deployed on Firebase Hosting
